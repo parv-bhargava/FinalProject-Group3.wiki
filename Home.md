@@ -13,15 +13,14 @@ For this project, we will employ a combination of classical and customized NLP m
 
 1. **Topic Modeling**: We will start by conducting topic modeling on the `Description` column to identify relevant medical topics. Latent Dirichlet Allocation (LDA) or Non-negative Matrix Factorization (NMF) will be considered to group similar topics.
    
-2. **Encoder Model Training**: Using the identified topics, we will scrape additional medical information from Wikipedia, which will be leveraged to train an encoder model. This model will serve as the foundational layer for representing medical information in a structured format.
+2. **Model Training**: We will fine tune model(LLM) using the Q&A pairs in the Hugging Face dataset to understand and generate responses that align with the format and accuracy expected in medical Q&A contexts.
 
-3. **Q&A Model**: We will further customize this model using the Q&A pairs in the Hugging Face dataset to understand and generate responses that align with the format and accuracy expected in medical Q&A contexts.
+3. **RAG**: We will create a RAG on the basis of topic modelling leveraging Wikipedia and medical texts. 
 
 ### 4. Packages
 The primary packages will include:
 
 - **Hugging Face Transformers**: For model deployment, specifically fine-tuning transformer models for medical Q&A.
-- **Gensim**: For topic modeling (LDA or NMF).
 - **Scikit-learn**: For model evaluation metrics and additional preprocessing.
 - **Wikipedia API**: For scraping supplementary topic data.
 - **PyTorch/TensorFlow**: For deep learning model training and adjustments.
@@ -32,21 +31,19 @@ These packages offer efficient, robust libraries for NLP tasks and deep learning
 The project will focus on the following NLP tasks:
 
 - **Topic Modeling**: Extract meaningful clusters from medical descriptions to build a knowledge base.
-- **Text Encoding**: Develop an encoder model that captures contextual information from Wikipedia.
 - **Question Answering**: Fine-tune the model to respond accurately to medical questions based on learned patterns.
-
+- **RAG-Component**: To able to refer medical texts and Wikipedia for extra knowledge.
+ 
 ### 6. Performance Evaluation
 We will judge the model’s performance using:
 
-- **Accuracy** and **F1 Score**: To measure the accuracy and balance between precision and recall in question-answer matching.
-- **BLEU and ROUGE Scores**: To evaluate the quality of generated responses against known answers.
 - **Human Evaluation**: For assessing the relevance and readability of responses.
 
 ### 7. Project Timeline
 - **Week 1**: Data acquisition and exploration, topic modeling on the description column.
-- **Week 2**: Wikipedia data scraping and building an initial encoder model.
-- **Week 3**: Fine-tuning the encoder model with Wikipedia data.
-- **Week 4**: Model training on Q&A format with the Hugging Face dataset.
+- **Week 2**: Wikipedia data scraping and researching on models to Finetune
+- **Week 3**: Fine-tuning the model.
+- **Week 4**: Building RAG.
 - **Week 5**: Performance evaluation, metric analysis, and final tuning.
 - **Week 6**: Documentation, project review, and final adjustments for presentation.
 
